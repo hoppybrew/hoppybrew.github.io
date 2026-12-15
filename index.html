@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HoppyBrew: your recipes, your server, your data</title>
+  <meta name="description" content="HoppyBrew is a free, open source, self-hosted home brewing app: recipes, brew logs, fermentation and water chemistry, running in Docker on your own server.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7efe2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17110b" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/icon-180.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.webp">
+        <img class="hero-logo" src="images/logo.webp" width="240" height="211" alt="HoppyBrew logo">
+      </picture>
+      <div>
+        <h1>HoppyBrew</h1>
+        <p class="tagline">Your recipes, your server, your data.</p>
+        <p class="lead">
+          A self-hosted home brewing app for recipes, brew logs, fermentation
+          and water chemistry. It runs as a Docker container on your own
+          machine: a free, open source alternative to cloud brewing apps.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#install">Get started</a>
+          <a class="btn btn-ghost" href="https://github.com/hoppybrew/hoppybrew">View on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap" id="features" aria-labelledby="features-title">
+      <h2 id="features-title" class="band">Features</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Recipes</h3>
+          <p>Write, clone and scale recipes. OG, FG, ABV, IBU and colour are worked out as you go, and BeerXML imports and exports.</p>
+        </article>
+        <article class="card">
+          <h3>Batches and brew day</h3>
+          <p>Follow a batch from planning through brew day, fermentation and packaging, with a guided brew-day timeline.</p>
+        </article>
+        <article class="card">
+          <h3>Fermentation tracking</h3>
+          <p>Log gravity, temperature and pH by hand, or let an iSpindel send readings straight from the fermenter.</p>
+        </article>
+        <article class="card">
+          <h3>Water and equipment</h3>
+          <p>Keep water profiles and equipment profiles, and get the brewing calculators: strike water, priming sugar, yeast starters.</p>
+        </article>
+        <article class="card">
+          <h3>Inventory</h3>
+          <p>See what's in stock, plan what to buy, and let a batch take its ingredients from the shelf when you brew it.</p>
+        </article>
+        <article class="card">
+          <h3>Home Assistant</h3>
+          <p>Show your batches, temperatures and gravity on your Home Assistant dashboard through its REST sensors.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="screenshots" aria-labelledby="screenshots-title">
+      <h2 id="screenshots-title" class="band">Screenshots</h2>
+      <div class="shots">
+        <figure>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="images/shot-dashboard-dark.webp">
+            <img src="images/shot-dashboard-light.webp" width="1200" height="750" loading="lazy" alt="The HoppyBrew dashboard with active batches and fermentation readings">
+          </picture>
+          <figcaption>Dashboard</figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="images/shot-recipe-dark.webp">
+            <img src="images/shot-recipe-light.webp" width="1200" height="750" loading="lazy" alt="A recipe with its malts, hops, yeast and calculated figures">
+          </picture>
+          <figcaption>Recipes</figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="images/shot-fermentation-dark.webp">
+            <img src="images/shot-fermentation-light.webp" width="1200" height="750" loading="lazy" alt="A fermenting batch with gravity and temperature from an iSpindel">
+          </picture>
+          <figcaption>Fermentation tracking</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap" id="install" aria-labelledby="install-title">
+      <h2 id="install-title" class="band">Install</h2>
+      <p>You need a machine with Docker and Docker Compose, for example a home server or a NAS (64-bit x86). Then:</p>
+      <div class="code">
+        <button class="copy" type="button" data-copy="install-cmd" aria-label="Copy the install commands">Copy</button>
+<pre id="install-cmd"><code>mkdir hoppybrew &amp;&amp; cd hoppybrew
+curl -fsSLO https://raw.githubusercontent.com/hoppybrew/hoppybrew/main/docker-compose.example.yml
+curl -fsSL -o .env https://raw.githubusercontent.com/hoppybrew/hoppybrew/main/.env.example
+# fill in SECRET_KEY and DATABASE_PASSWORD in .env (openssl rand -hex 32 prints one)
+docker compose -f docker-compose.example.yml up -d
+docker compose -f docker-compose.example.yml logs app   # the admin password, shown once</code></pre>
+      </div>
+      <p>Open <code>http://localhost:3010/</code> on the server and sign in as <code>admin</code>. Set <code>HOPPYBREW_DEMO_DATA=true</code> in <code>.env</code> before the first start for a demo brewery to look around in. The <a href="https://github.com/hoppybrew/hoppybrew#quick-start">quick start in the README</a> explains each step, and how to reach HoppyBrew from other devices.</p>
+    </section>
+
+    <section class="wrap" id="why" aria-labelledby="why-title">
+      <h2 id="why-title" class="band">Why HoppyBrew</h2>
+      <ul class="why">
+        <li><strong>Own your data.</strong> Recipes and brew logs live in your own database, not on someone else's servers.</li>
+        <li><strong>Open source.</strong> Licensed under the GNU AGPL v3.0: read the code, change it, share it.</li>
+        <li><strong>Self-hosted.</strong> One app container and PostgreSQL, on a home server or a NAS.</li>
+        <li><strong>No subscription.</strong> Free to use, with no account to create and no features behind a paywall.</li>
+      </ul>
+    </section>
+
+    <section class="wrap split" aria-label="Support and breweries">
+      <div class="panel" id="support">
+        <h2 class="band">Support</h2>
+        <p>HoppyBrew is free and keeps your brewing data on your own server; donations help keep it maintained.</p>
+        <p>You can give once or regularly: Liberapay lets you pay a single amount with manual renewal, or support the project weekly, monthly or yearly.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://liberapay.com/asbjorn">Support HoppyBrew on Liberapay</a>
+        </div>
+      </div>
+      <div class="panel" id="help">
+        <h2 class="band">Help and ideas</h2>
+        <p>Questions, ideas and show-and-tell go to <a href="https://github.com/hoppybrew/hoppybrew/discussions">GitHub Discussions</a>. Found a bug? Open an <a href="https://github.com/hoppybrew/hoppybrew/issues">issue</a>. See what is planned in the <a href="https://github.com/hoppybrew/hoppybrew/blob/main/ROADMAP.md">roadmap</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Asbjorn Bordoy · Licensed under the <a href="https://github.com/hoppybrew/hoppybrew/blob/main/LICENSE.txt">GNU AGPL v3.0</a></p>
+      <p><a href="https://github.com/hoppybrew/hoppybrew">HoppyBrew on GitHub</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Copy buttons. Inline, no network requests, nothing stored.
+    document.querySelectorAll('button[data-copy]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var text = document.getElementById(button.dataset.copy).innerText
+        navigator.clipboard.writeText(text).then(function () {
+          button.textContent = 'Copied'
+          setTimeout(function () { button.textContent = 'Copy' }, 1500)
+        })
+      })
+    })
+  </script>
+</body>
+</html>
