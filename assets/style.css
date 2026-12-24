@@ -1,10 +1,11 @@
 /* HoppyBrew project site. No web fonts, no external requests. */
+/* Palette matches the app UI (services/nuxt3-shadcn/assets/css/tailwind.css). */
 
 :root {
   --bg: #fafafa;
   --bg-alt: #f0f4f8;
   --surface: #ffffff;
-  --text: #1a1a1a;
+  --text: #212121;
   --muted: #666666;
   --primary: #0ea5e9;
   --primary-strong: #0284c7;
@@ -12,7 +13,7 @@
   --accent: #e0f2fe;
   --amber: #f0b235;
   --amber-strong: #c47a12;
-  --line: #e5e7eb;
+  --line: #e5e5e5;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 6px 20px rgb(0 0 0 / 0.04);
   --radius: 8px;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
@@ -24,16 +25,16 @@
   :root {
     --bg: #0f1419;
     --bg-alt: #1a2332;
-    --surface: #1e293b;
+    --surface: #1a2332;
     --text: #f2f2f2;
     --muted: #999999;
     --primary: #38bdf8;
     --primary-strong: #7dd3fc;
     --primary-foreground: #0f1419;
-    --accent: #1e3a5f;
+    --accent: #2a3a4a;
     --amber: #f0b235;
     --amber-strong: #f7c16a;
-    --line: #334155;
+    --line: #2a3441;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.25);
   }
 }
@@ -70,7 +71,7 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.2; letter-spacing: .01em;
 /* Hero */
 .hero {
   background:
-    radial-gradient(ellipse at 15% 0%, rgb(14 165 233 / 0.12), transparent 55%),
+    radial-gradient(ellipse at 15% 0%, rgb(14 165 233 / 0.08), transparent 55%),
     linear-gradient(180deg, var(--bg-alt), var(--bg));
   border-bottom: 1px solid var(--line);
   padding: clamp(2.5rem, 7vw, 5.5rem) 0 clamp(2.5rem, 6vw, 4.5rem);
@@ -81,7 +82,7 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.2; letter-spacing: .01em;
   gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: center;
 }
-.hero-logo { width: clamp(150px, 22vw, 240px); filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.15)); }
+.hero-logo { width: clamp(150px, 22vw, 240px); filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.12)); }
 .hero h1 { font-size: clamp(2.5rem, 7vw, 4rem); margin: 0; color: var(--primary-strong); }
 .tagline { font-family: var(--serif); font-size: clamp(1.25rem, 3vw, 1.6rem); margin: .25rem 0 1rem; }
 .lead { color: var(--muted); max-width: 38rem; margin: 0 0 1.75rem; }
@@ -120,7 +121,7 @@ main section:last-of-type { padding-bottom: clamp(2.5rem, 6vw, 4rem); }
   background:
     linear-gradient(135deg, transparent 33%, var(--primary) 33% 50%, transparent 50% 83%, var(--primary) 83%) 0 0 / 14px 10px,
     linear-gradient(45deg, transparent 33%, var(--primary) 33% 50%, transparent 50% 83%, var(--primary) 83%) 7px 0 / 14px 10px;
-  opacity: .4;
+  opacity: .35;
 }
 .split .band::after { width: 112px; }
 
@@ -157,10 +158,10 @@ code { font-family: var(--mono); font-size: .92em; background: var(--accent); pa
 .copy {
   position: absolute; top: .6rem; right: .6rem;
   min-height: 36px; padding: .35rem .85rem;
-  border-radius: 8px; border: 1px solid #334155;
-  background: #1e293b; color: #e2e8f0; font: 600 .85rem var(--sans); cursor: pointer;
+  border-radius: 8px; border: 1px solid #2a3441;
+  background: #1a2332; color: #e2e8f0; font: 600 .85rem var(--sans); cursor: pointer;
 }
-.copy:hover { background: #334155; }
+.copy:hover { background: #2a3441; }
 
 /* Why */
 .why { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; }
