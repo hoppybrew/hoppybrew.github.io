@@ -5,9 +5,13 @@ published with GitHub Pages at <https://hoppybrew.github.io/>.
 
 - `index.html`: the page
 - `assets/style.css`: all styling (no web fonts, no external requests)
-- `images/`: logo, icons and screenshots (copied from the app repo's
-  `documents/images/screenshots/`)
+- `images/`: logo, brand SVGs and screenshots (from the app repo's
+  `documents/images/`)
 - `.nojekyll`: tells GitHub Pages to serve the files as they are
+
+Brand assets come from the app repo's `documents/images/brand/`:
+`icon.svg`, `wordmark.svg`, `emblem.svg` and variants. The logo is
+`logo.png` (the hop mug on dark green).
 
 Preview locally:
 
