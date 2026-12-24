@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HoppyBrew: your recipes, your server, your data</title>
-  <meta name="description" content="HoppyBrew is a free, open source, self-hosted home brewing app: recipes, brew logs, fermentation and water chemistry, running in Docker on your own server.">
+  <meta name="description" content="HoppyBrew is a free, open source, self-hosted home brewing app for beer and cider: recipes, shared recipes, brew logs, fermentation, flavour wheel, tasting journal and more, running in Docker on your own server.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f7efe2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#17110b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
   <meta name="referrer" content="no-referrer">
-  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
-  <link rel="apple-touch-icon" href="images/icon-180.png">
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+  <link rel="apple-touch-icon" href="images/logo.png">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -18,14 +18,15 @@
 
   <header class="hero">
     <div class="wrap hero-inner">
-      <img class="hero-logo" src="images/logo.webp" width="240" height="240" alt="HoppyBrew logo">
+      <img class="hero-logo" src="images/logo.png" width="240" height="240" alt="HoppyBrew logo">
       <div>
         <h1>HoppyBrew</h1>
         <p class="tagline">Your recipes, your server, your data.</p>
         <p class="lead">
-          A self-hosted home brewing app for recipes, brew logs, fermentation
-          and water chemistry. It runs as a Docker container on your own
-          machine: a free, open source alternative to cloud brewing apps.
+          A free, self-hosted home-brewing app for beer and cider: recipes,
+          shared recipes, brew days, fermentation, a flavour wheel and a
+          tasting journal. It runs as a Docker container on your own machine:
+          no account to create anywhere else and no subscription.
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="#install">Get started</a>
@@ -41,27 +42,51 @@
       <div class="cards">
         <article class="card">
           <h3>Recipes</h3>
-          <p>Write, clone and scale recipes. OG, FG, ABV, IBU and colour are worked out as you go, and BeerXML imports and exports.</p>
+          <p>Write beer and cider recipes. OG, FG, ABV, IBU and colour are worked out as you go, with style matching and BeerXML imports.</p>
+        </article>
+        <article class="card">
+          <h3>Shared recipes</h3>
+          <p>Browse a public collection of beer and cider recipes, copy one to your own, share yours, and rate the ones you brew.</p>
         </article>
         <article class="card">
           <h3>Batches and brew day</h3>
-          <p>Follow a batch from planning through brew day, fermentation and packaging, with a guided brew-day timeline.</p>
+          <p>Follow a batch from planning through brew day, fermentation and packaging, with a guided brew-day checklist and timer.</p>
+        </article>
+        <article class="card">
+          <h3>Cider</h3>
+          <p>Recipes made from juice in place of a grain bill, with a Must day, stabilisation and back-sweetening steps.</p>
         </article>
         <article class="card">
           <h3>Fermentation tracking</h3>
-          <p>Log gravity, temperature and pH by hand, or let an iSpindel send readings straight from the fermenter.</p>
+          <p>Log gravity, temperature and pH by hand or from an iSpindel, follow a fermentation plan, and see it all on one chart.</p>
         </article>
         <article class="card">
-          <h3>Water and equipment</h3>
-          <p>Keep water profiles and equipment profiles, and get the brewing calculators: strike water, priming sugar, yeast starters.</p>
+          <h3>Flavour wheel</h3>
+          <p>86 flavours of beer and cider in everyday words. See the flavours your ingredients should give, and how they change over time.</p>
+        </article>
+        <article class="card">
+          <h3>Tasting Journal</h3>
+          <p>Photos and notes of the beers and ciders you try somewhere else. Works offline; only you can see your journal.</p>
+        </article>
+        <article class="card">
+          <h3>AI chat <span style="font-size:.8em;font-weight:normal">(optional)</span></h3>
+          <p>Ask about your recipes, batches and stock, and have a recipe or a change suggested, with an AI account of your own.</p>
         </article>
         <article class="card">
           <h3>Inventory</h3>
-          <p>See what's in stock, plan what to buy, and let a batch take its ingredients from the shelf when you brew it.</p>
+          <p>Stock kept as a ledger of purchases and use, with stock counts, low-stock warnings, a shopping list and a spending overview.</p>
         </article>
         <article class="card">
-          <h3>Home Assistant</h3>
-          <p>Show your batches, temperatures and gravity on your Home Assistant dashboard through its REST sensors.</p>
+          <h3>Products and suppliers</h3>
+          <p>Your own product catalogue with prices and price history, CSV import and export, and matching to ingredients.</p>
+        </article>
+        <article class="card">
+          <h3>Profiles and styles</h3>
+          <p>Equipment, mash, fermentation and water profiles to reuse. Browse beer and cider styles with their typical ranges.</p>
+        </article>
+        <article class="card">
+          <h3>Calculators</h3>
+          <p>ABV, IBU, colour, strike water, priming sugar, yeast pitching, dilution, water adjustment, hop schedule and hop decay.</p>
         </article>
       </div>
     </section>
@@ -89,6 +114,14 @@
             <img src="images/shot-fermentation-light.webp" width="1200" height="750" loading="lazy" alt="A fermenting batch with gravity and temperature from an iSpindel">
           </picture>
           <figcaption>Fermentation tracking</figcaption>
+        </figure>
+        <figure>
+          <img src="images/inventory.webp" width="1200" height="750" loading="lazy" alt="Inventory with total stock value, low-stock and expiry warnings, and recent purchases">
+          <figcaption>Inventory</figcaption>
+        </figure>
+        <figure>
+          <img src="images/phone-dashboard.webp" width="400" height="750" loading="lazy" alt="The HoppyBrew dashboard on a phone" style="max-width:280px;margin-inline:auto">
+          <figcaption>On a phone</figcaption>
         </figure>
       </div>
     </section>
@@ -130,6 +163,7 @@ docker compose -f docker-compose.example.yml logs app   # the admin password, sh
       <div class="panel" id="help">
         <h2 class="band">Help and ideas</h2>
         <p>Questions, ideas and show-and-tell go to <a href="https://github.com/hoppybrew/hoppybrew/discussions">GitHub Discussions</a>. Found a bug? Open an <a href="https://github.com/hoppybrew/hoppybrew/issues">issue</a>. See what is planned in the <a href="https://github.com/hoppybrew/hoppybrew/blob/main/ROADMAP.md">roadmap</a>.</p>
+        <p>Browse the <a href="https://hoppybrew.github.io/recipes/">shared recipes collection</a> in your browser, or as files on <a href="https://github.com/hoppybrew/recipes">GitHub</a>.</p>
       </div>
     </section>
   </main>
