@@ -173,6 +173,13 @@ main section:last-of-type { padding-bottom: clamp(2.5rem, 6vw, 4rem); }
 #features .card:nth-child(11) { --edge: var(--malt); --edge-text: var(--malt-text); }
 #features .card:nth-child(12) { --edge: var(--brewing); --edge-text: var(--brewing-text); }
 
+/* The film */
+.walkthrough video {
+  display: block; width: min(100%, 960px); height: auto; aspect-ratio: 8 / 5; margin-inline: auto;
+  background: #0a1420; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+}
+.walkthrough p { max-width: 62ch; margin: .9rem auto 0; text-align: center; color: var(--muted); }
+
 /* Screenshots */
 .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.25rem; }
 .shots figure { margin: 0; }

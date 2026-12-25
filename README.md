@@ -7,6 +7,7 @@ published with GitHub Pages at <https://hoppybrew.github.io/>.
 - `assets/style.css`: all styling (no web fonts, no external requests)
 - `images/`: logo, brand SVGs and screenshots (from the app repo's
   `documents/images/`)
+- `video/walkthrough.mp4`: the 40-second film, made from the app's demo data
 - `.nojekyll`: tells GitHub Pages to serve the files as they are
 
 Brand assets come from the app repo's `documents/images/brand/`:

@@ -37,6 +37,14 @@
   </header>
 
   <main id="main">
+    <section class="wrap walkthrough" id="walkthrough" aria-labelledby="walkthrough-title">
+      <h2 id="walkthrough-title" class="band">From recipe to glass</h2>
+      <video id="walkthrough-video" width="1600" height="1000" poster="images/walkthrough.webp" preload="none" muted loop playsinline controls aria-describedby="walkthrough-text">
+        <source src="video/walkthrough.mp4" type="video/mp4">
+      </video>
+      <p id="walkthrough-text">One brew in 40 seconds: pick a recipe, plan it, brew it, watch it ferment, see when it is carbonated, and taste the result.</p>
+    </section>
+
     <section class="wrap" id="features" aria-labelledby="features-title">
       <h2 id="features-title" class="band">Features</h2>
       <div class="cards">
@@ -213,6 +221,27 @@ docker compose -f docker-compose.example.yml logs app   # the admin password, sh
         })
       })
     })
+
+    // The film plays while it is on screen. It is fetched only then, and does not
+    // start by itself for somebody who asked for less movement or less data.
+    ;(function () {
+      var video = document.getElementById('walkthrough-video')
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      var saving = navigator.connection && navigator.connection.saveData
+      if (calm || saving || !('IntersectionObserver' in window)) return
+      var pausedByUs = true
+      new IntersectionObserver(function (entries) {
+        if (entries[entries.length - 1].isIntersecting) {
+          if (!pausedByUs) return
+          pausedByUs = false
+          var started = video.play()
+          if (started) started.catch(function () {})
+        } else if (!video.paused) {
+          pausedByUs = true
+          video.pause()
+        }
+      }, { threshold: .4 }).observe(video)
+    })()
 
     // Screenshots open large over the page. A click on the large one zooms in
     // where you clicked. Without this script each one is a link to its picture.
