@@ -1,20 +1,22 @@
 /* HoppyBrew project site. No web fonts, no external requests. */
-/* Palette matches the app UI (services/nuxt3-shadcn/assets/css/tailwind.css). */
+/* The app's colours (docs/colours.md in hoppybrew/hoppybrew): foam in the
+   light, stout in the dark, and pils on what you press. */
 
 :root {
-  --bg: #fafafa;
-  --bg-alt: #f0f4f8;
-  --surface: #ffffff;
-  --text: #212121;
-  --muted: #666666;
-  --primary: #0ea5e9;
-  --primary-strong: #0284c7;
-  --primary-foreground: #ffffff;
-  --accent: #e0f2fe;
-  --amber: #f0b235;
-  --amber-strong: #c47a12;
-  --line: #e5e5e5;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 6px 20px rgb(0 0 0 / 0.04);
+  --bg: #f6eed9;
+  --bg-alt: #f1e6cd;
+  --surface: #fffdf8;
+  --text: #2a1d10;
+  --muted: #645438;
+  --primary: #e3bd4f;
+  --primary-hover: #d3ab3b;
+  --primary-strong: #735e25;
+  --primary-line: #9d8027;
+  --primary-foreground: #1d1206;
+  --accent: #ecdcb8;
+  --line: #dccba6;
+  --glow: 0.3;
+  --shadow: 0 1px 2px rgb(74 46 18 / 0.08), 0 6px 20px rgb(74 46 18 / 0.06);
   --radius: 8px;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -23,21 +25,24 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f1419;
-    --bg-alt: #1a2332;
-    --surface: #1a2332;
-    --text: #f2f2f2;
-    --muted: #999999;
-    --primary: #38bdf8;
-    --primary-strong: #7dd3fc;
-    --primary-foreground: #0f1419;
-    --accent: #2a3a4a;
-    --amber: #f0b235;
-    --amber-strong: #f7c16a;
-    --line: #2a3441;
+    --bg: #130f0b;
+    --bg-alt: #1d1711;
+    --surface: #1d1711;
+    --text: #f4e8d4;
+    --muted: #bfab8e;
+    --primary: #e6c35c;
+    --primary-hover: #efd27c;
+    --primary-strong: #e6c35c;
+    --primary-line: #e6c35c;
+    --primary-foreground: #1d1206;
+    --accent: #362a1f;
+    --line: #3e3225;
+    --glow: 0.24;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.25);
   }
 }
+
+@media (prefers-contrast: more) { :root { --glow: 0; } }
 
 * { box-sizing: border-box; }
 
@@ -55,8 +60,8 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 
 a { color: var(--primary-strong); text-underline-offset: 3px; }
-a:hover { color: var(--primary); }
-:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 3px solid var(--primary-line); outline-offset: 3px; border-radius: 4px; }
 
 .skip {
   position: absolute; left: -999px; top: 0;
@@ -71,8 +76,8 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.2; letter-spacing: .01em;
 /* Hero */
 .hero {
   background:
-    radial-gradient(ellipse at 15% 0%, rgb(14 165 233 / 0.08), transparent 55%),
-    linear-gradient(180deg, var(--bg-alt), var(--bg));
+    radial-gradient(ellipse 75% 95% at 50% 118%, rgb(217 139 63 / var(--glow)), transparent 75%),
+    var(--bg);
   border-bottom: 1px solid var(--line);
   padding: clamp(2.5rem, 7vw, 5.5rem) 0 clamp(2.5rem, 6vw, 4.5rem);
 }
@@ -82,7 +87,7 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.2; letter-spacing: .01em;
   gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: center;
 }
-.hero-logo { width: clamp(150px, 22vw, 240px); filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.12)); }
+.hero-logo { width: clamp(150px, 22vw, 240px); filter: drop-shadow(0 6px 14px rgb(74 46 18 / 0.2)); }
 .hero h1 { font-size: clamp(2.5rem, 7vw, 4rem); margin: 0; color: var(--primary-strong); }
 .tagline { font-family: var(--serif); font-size: clamp(1.25rem, 3vw, 1.6rem); margin: .25rem 0 1rem; }
 .lead { color: var(--muted); max-width: 38rem; margin: 0 0 1.75rem; }
@@ -100,11 +105,11 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.2; letter-spacing: .01em;
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; padding: .6rem 1.25rem;
   border-radius: 999px; font-weight: 600; text-decoration: none;
-  border: 2px solid var(--primary);
+  border: 2px solid var(--primary-line);
   transition: background-color .15s, color .15s;
 }
-.btn-primary { background: var(--primary); color: var(--primary-foreground); }
-.btn-primary:hover { background: var(--primary-strong); border-color: var(--primary-strong); }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
 .btn-ghost { color: var(--primary-strong); background: transparent; }
 .btn-ghost:hover { background: var(--accent); }
 
@@ -119,8 +124,8 @@ main section:last-of-type { padding-bottom: clamp(2.5rem, 6vw, 4rem); }
   position: absolute; left: 0; bottom: 0;
   width: 168px; height: 10px;
   background:
-    linear-gradient(135deg, transparent 33%, var(--primary) 33% 50%, transparent 50% 83%, var(--primary) 83%) 0 0 / 14px 10px,
-    linear-gradient(45deg, transparent 33%, var(--primary) 33% 50%, transparent 50% 83%, var(--primary) 83%) 7px 0 / 14px 10px;
+    linear-gradient(135deg, transparent 33%, var(--primary-line) 33% 50%, transparent 50% 83%, var(--primary-line) 83%) 0 0 / 14px 10px,
+    linear-gradient(45deg, transparent 33%, var(--primary-line) 33% 50%, transparent 50% 83%, var(--primary-line) 83%) 7px 0 / 14px 10px;
   opacity: .35;
 }
 .split .band::after { width: 112px; }
@@ -149,7 +154,7 @@ code { font-family: var(--mono); font-size: .92em; background: var(--accent); pa
 .code { position: relative; margin: 1rem 0; }
 .code pre {
   margin: 0; overflow-x: auto;
-  background: #0f1419; color: #e2e8f0;
+  background: #1d1711; color: #f4e8d4;
   border: 1px solid var(--line); border-radius: var(--radius);
   padding: 2.9rem 1.25rem 1.1rem;
   line-height: 1.7;
@@ -158,10 +163,10 @@ code { font-family: var(--mono); font-size: .92em; background: var(--accent); pa
 .copy {
   position: absolute; top: .6rem; right: .6rem;
   min-height: 36px; padding: .35rem .85rem;
-  border-radius: 8px; border: 1px solid #2a3441;
-  background: #1a2332; color: #e2e8f0; font: 600 .85rem var(--sans); cursor: pointer;
+  border-radius: 8px; border: 1px solid #7d6b52;
+  background: #292018; color: #f4e8d4; font: 600 .85rem var(--sans); cursor: pointer;
 }
-.copy:hover { background: #2a3441; }
+.copy:hover { background: #362a1f; }
 
 /* Why */
 .why { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; }

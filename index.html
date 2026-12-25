@@ -6,8 +6,8 @@
   <title>HoppyBrew: your recipes, your server, your data</title>
   <meta name="description" content="HoppyBrew is a free, open source, self-hosted home brewing app for beer and cider: recipes, shared recipes, brew logs, fermentation, flavour wheel, tasting journal and more, running in Docker on your own server.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6eed9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#130f0b" media="(prefers-color-scheme: dark)">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" type="image/svg+xml" href="images/icon.svg">
   <link rel="apple-touch-icon" href="images/logo.png">
@@ -116,11 +116,17 @@
           <figcaption>Fermentation tracking</figcaption>
         </figure>
         <figure>
-          <img src="images/inventory.webp" width="1200" height="750" loading="lazy" alt="Inventory with total stock value, low-stock and expiry warnings, and recent purchases">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="images/inventory-dark.webp">
+            <img src="images/inventory.webp" width="1200" height="750" loading="lazy" alt="Inventory with total stock value, low-stock and expiry warnings, and recent purchases">
+          </picture>
           <figcaption>Inventory</figcaption>
         </figure>
         <figure>
-          <img src="images/phone-dashboard.webp" width="400" height="750" loading="lazy" alt="The HoppyBrew dashboard on a phone" style="max-width:280px;margin-inline:auto">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="images/phone-dashboard-dark.webp">
+            <img src="images/phone-dashboard.webp" width="400" height="750" loading="lazy" alt="The HoppyBrew dashboard on a phone" style="max-width:280px;margin-inline:auto">
+          </picture>
           <figcaption>On a phone</figcaption>
         </figure>
       </div>
