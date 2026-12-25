@@ -1,22 +1,30 @@
 /* HoppyBrew project site. No web fonts, no external requests. */
-/* The app's colours (docs/colours.md in hoppybrew/hoppybrew): foam in the
-   light, stout in the dark, and pils on what you press. */
+/* The app's colours (docs/colours.md in hoppybrew/hoppybrew): a deep blue
+   cellar in the dark, a cool light blue in the light, and gold on what you press. */
 
 :root {
-  --bg: #f6eed9;
-  --bg-alt: #f1e6cd;
-  --surface: #fffdf8;
-  --text: #2a1d10;
-  --muted: #645438;
-  --primary: #e3bd4f;
-  --primary-hover: #d3ab3b;
-  --primary-strong: #735e25;
-  --primary-line: #9d8027;
-  --primary-foreground: #1d1206;
-  --accent: #ecdcb8;
-  --line: #dccba6;
+  --bg: #ebf3fa;
+  --bg-alt: #dfeaf5;
+  --surface: #ffffff;
+  --text: #0e1a27;
+  --muted: #435669;
+  --primary: #ffc21f;
+  --primary-hover: #f0b000;
+  --primary-strong: #845c00;
+  --primary-line: #a87500;
+  --primary-foreground: #1a1300;
+  --accent: #d3e3f3;
+  --line: #c3d5e6;
+  --malt: #b27a00; --malt-text: #825a00;
+  --conditioning: #0a8f9c; --conditioning-text: #0a6d7a;
+  --brewing: #c24e08; --brewing-text: #aa4208;
+  --hop: #3b6606; --hop-text: #3b6606;
+  --fermenting: #9322e6; --fermenting-text: #901ce6;
+  --extra: #cf2a6c; --extra-text: #b72a60;
+  --yeast: #8427ad; --yeast-text: #8427ad;
+  --water: #2f7bdc; --water-text: #2362b5;
   --glow: 0.3;
-  --shadow: 0 1px 2px rgb(74 46 18 / 0.08), 0 6px 20px rgb(74 46 18 / 0.06);
+  --shadow: 0 1px 2px rgb(20 40 70 / 0.08), 0 6px 20px rgb(20 40 70 / 0.06);
   --radius: 8px;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -25,18 +33,26 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #130f0b;
-    --bg-alt: #1d1711;
-    --surface: #1d1711;
-    --text: #f4e8d4;
-    --muted: #bfab8e;
-    --primary: #e6c35c;
-    --primary-hover: #efd27c;
-    --primary-strong: #e6c35c;
-    --primary-line: #e6c35c;
-    --primary-foreground: #1d1206;
-    --accent: #362a1f;
-    --line: #3e3225;
+    --bg: #0a1420;
+    --bg-alt: #12212f;
+    --surface: #12212f;
+    --text: #f3f8fd;
+    --muted: #a9bdd0;
+    --primary: #ffc933;
+    --primary-hover: #ffd75f;
+    --primary-strong: #ffc933;
+    --primary-line: #ffc933;
+    --primary-foreground: #1a1300;
+    --accent: #254159;
+    --line: #294660;
+    --malt: #f2a82f; --malt-text: #f2a82f;
+    --conditioning: #2fbacd; --conditioning-text: #2fbacd;
+    --brewing: #fd8045; --brewing-text: #fd8c57;
+    --hop: #b2f272; --hop-text: #b2f272;
+    --fermenting: #a673fb; --fermenting-text: #c097fb;
+    --extra: #f8598f; --extra-text: #f887b5;
+    --yeast: #b06ff2; --yeast-text: #c497f2;
+    --water: #6fb6ff; --water-text: #6fb6ff;
     --glow: 0.24;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.25);
   }
@@ -76,7 +92,7 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.2; letter-spacing: .01em;
 /* Hero */
 .hero {
   background:
-    radial-gradient(ellipse 75% 95% at 50% 118%, rgb(217 139 63 / var(--glow)), transparent 75%),
+    radial-gradient(ellipse 75% 95% at 50% 118%, rgb(255 170 40 / var(--glow)), transparent 75%),
     var(--bg);
   border-bottom: 1px solid var(--line);
   padding: clamp(2.5rem, 7vw, 5.5rem) 0 clamp(2.5rem, 6vw, 4.5rem);
@@ -87,7 +103,7 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.2; letter-spacing: .01em;
   gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: center;
 }
-.hero-logo { width: clamp(150px, 22vw, 240px); filter: drop-shadow(0 6px 14px rgb(74 46 18 / 0.2)); }
+.hero-logo { width: clamp(150px, 22vw, 240px); filter: drop-shadow(0 6px 14px rgb(20 40 70 / 0.2)); }
 .hero h1 { font-size: clamp(2.5rem, 7vw, 4rem); margin: 0; color: var(--primary-strong); }
 .tagline { font-family: var(--serif); font-size: clamp(1.25rem, 3vw, 1.6rem); margin: .25rem 0 1rem; }
 .lead { color: var(--muted); max-width: 38rem; margin: 0 0 1.75rem; }
@@ -135,13 +151,27 @@ main section:last-of-type { padding-bottom: clamp(2.5rem, 6vw, 4rem); }
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-top: 4px solid var(--primary);
+  border-top: 4px solid var(--edge, var(--primary));
   border-radius: var(--radius);
   padding: 1.25rem 1.35rem;
   box-shadow: var(--shadow);
 }
-.card h3 { margin: 0 0 .4rem; font-size: 1.3rem; color: var(--primary-strong); }
+.card h3 { margin: 0 0 .4rem; font-size: 1.3rem; color: var(--edge-text, var(--primary-strong)); }
 .card p { margin: 0; color: var(--muted); }
+
+/* Each feature in the colour the app gives it. */
+#features .card:nth-child(1) { --edge: var(--malt); --edge-text: var(--malt-text); }
+#features .card:nth-child(2) { --edge: var(--conditioning); --edge-text: var(--conditioning-text); }
+#features .card:nth-child(3) { --edge: var(--brewing); --edge-text: var(--brewing-text); }
+#features .card:nth-child(4) { --edge: var(--hop); --edge-text: var(--hop-text); }
+#features .card:nth-child(5) { --edge: var(--fermenting); --edge-text: var(--fermenting-text); }
+#features .card:nth-child(6) { --edge: var(--extra); --edge-text: var(--extra-text); }
+#features .card:nth-child(7) { --edge: var(--yeast); --edge-text: var(--yeast-text); }
+#features .card:nth-child(8) { --edge: var(--water); --edge-text: var(--water-text); }
+#features .card:nth-child(9) { --edge: var(--hop); --edge-text: var(--hop-text); }
+#features .card:nth-child(10) { --edge: var(--conditioning); --edge-text: var(--conditioning-text); }
+#features .card:nth-child(11) { --edge: var(--malt); --edge-text: var(--malt-text); }
+#features .card:nth-child(12) { --edge: var(--brewing); --edge-text: var(--brewing-text); }
 
 /* Screenshots */
 .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.25rem; }
@@ -154,7 +184,7 @@ code { font-family: var(--mono); font-size: .92em; background: var(--accent); pa
 .code { position: relative; margin: 1rem 0; }
 .code pre {
   margin: 0; overflow-x: auto;
-  background: #1d1711; color: #f4e8d4;
+  background: #12212f; color: #f3f8fd;
   border: 1px solid var(--line); border-radius: var(--radius);
   padding: 2.9rem 1.25rem 1.1rem;
   line-height: 1.7;
@@ -164,7 +194,7 @@ code { font-family: var(--mono); font-size: .92em; background: var(--accent); pa
   position: absolute; top: .6rem; right: .6rem;
   min-height: 36px; padding: .35rem .85rem;
   border-radius: 8px; border: 1px solid #7d6b52;
-  background: #292018; color: #f4e8d4; font: 600 .85rem var(--sans); cursor: pointer;
+  background: #1a2f43; color: #f3f8fd; font: 600 .85rem var(--sans); cursor: pointer;
 }
 .copy:hover { background: #362a1f; }
 
