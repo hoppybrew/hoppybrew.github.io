@@ -1,22 +1,12 @@
-# HoppyBrew website
+# HoppyBrew's old website address
 
-The one-page website for [HoppyBrew](https://github.com/hoppybrew/hoppybrew),
-published with GitHub Pages at <https://hoppybrew.github.io/>.
+The website moved to <https://hoppybrew.eu/>; its files are in
+[hoppybrew/hoppybrew.eu](https://github.com/hoppybrew/hoppybrew.eu).
+`index.html` here only sends visitors there.
 
-- `index.html`: the page
-- `assets/style.css`: all styling (no web fonts, no external requests)
-- `images/`: logo, brand SVGs and screenshots (from the app repo's
-  `documents/images/`)
-- `video/walkthrough.mp4`: the 40-second film, made from the app's demo data
-- `.nojekyll`: tells GitHub Pages to serve the files as they are
+Keep this repository, and do not set a custom domain on it: the
+[shared recipes](https://github.com/hoppybrew/recipes) are served at
+<https://hoppybrew.github.io/recipes/>, GitHub would redirect them too, and
+the app refuses redirects when it fetches them.
 
-Brand assets come from the app repo's `documents/images/brand/`:
-`icon.svg`, `wordmark.svg`, `emblem.svg` and variants. The logo is
-`logo.png` (the hop mug on dark green).
-
-Preview locally:
-
-```sh
-python3 -m http.server 8000
-# then open http://localhost:8000/
-```
+The pictures and the film stay so that old links to them keep working.
