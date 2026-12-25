@@ -95,38 +95,48 @@
       <h2 id="screenshots-title" class="band">Screenshots</h2>
       <div class="shots">
         <figure>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="images/shot-dashboard-dark.webp">
-            <img src="images/shot-dashboard-light.webp" width="1200" height="750" loading="lazy" alt="The HoppyBrew dashboard with active batches and fermentation readings">
-          </picture>
+          <a class="zoom" href="images/shot-dashboard-light.webp">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="images/shot-dashboard-dark.webp">
+              <img src="images/shot-dashboard-light.webp" width="1200" height="750" loading="lazy" alt="The HoppyBrew dashboard with active batches and fermentation readings">
+            </picture>
+          </a>
           <figcaption>Dashboard</figcaption>
         </figure>
         <figure>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="images/shot-recipe-dark.webp">
-            <img src="images/shot-recipe-light.webp" width="1200" height="750" loading="lazy" alt="A recipe with its malts, hops, yeast and calculated figures">
-          </picture>
+          <a class="zoom" href="images/shot-recipe-light.webp">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="images/shot-recipe-dark.webp">
+              <img src="images/shot-recipe-light.webp" width="1200" height="750" loading="lazy" alt="A recipe with its malts, hops, yeast and calculated figures">
+            </picture>
+          </a>
           <figcaption>Recipes</figcaption>
         </figure>
         <figure>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="images/shot-fermentation-dark.webp">
-            <img src="images/shot-fermentation-light.webp" width="1200" height="750" loading="lazy" alt="A fermenting batch with gravity and temperature from an iSpindel">
-          </picture>
+          <a class="zoom" href="images/shot-fermentation-light.webp">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="images/shot-fermentation-dark.webp">
+              <img src="images/shot-fermentation-light.webp" width="1200" height="750" loading="lazy" alt="A fermenting batch with gravity and temperature from an iSpindel">
+            </picture>
+          </a>
           <figcaption>Fermentation tracking</figcaption>
         </figure>
         <figure>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="images/inventory-dark.webp">
-            <img src="images/inventory.webp" width="1200" height="750" loading="lazy" alt="Inventory with total stock value, low-stock and expiry warnings, and recent purchases">
-          </picture>
+          <a class="zoom" href="images/inventory.webp">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="images/inventory-dark.webp">
+              <img src="images/inventory.webp" width="1200" height="750" loading="lazy" alt="Inventory with total stock value, low-stock and expiry warnings, and recent purchases">
+            </picture>
+          </a>
           <figcaption>Inventory</figcaption>
         </figure>
         <figure>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="images/phone-dashboard-dark.webp">
-            <img src="images/phone-dashboard.webp" width="400" height="750" loading="lazy" alt="The HoppyBrew dashboard on a phone" style="max-width:280px;margin-inline:auto">
-          </picture>
+          <a class="zoom" href="images/phone-dashboard.webp">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="images/phone-dashboard-dark.webp">
+              <img src="images/phone-dashboard.webp" width="400" height="750" loading="lazy" alt="The HoppyBrew dashboard on a phone" style="max-width:280px;margin-inline:auto">
+            </picture>
+          </a>
           <figcaption>On a phone</figcaption>
         </figure>
       </div>
@@ -181,6 +191,17 @@ docker compose -f docker-compose.example.yml logs app   # the admin password, sh
     </div>
   </footer>
 
+  <dialog class="viewer" id="viewer" aria-label="Screenshot">
+    <div class="viewer-bar">
+      <p id="viewer-title" aria-live="polite"></p>
+      <button type="button" id="viewer-zoom" aria-pressed="false">Zoom in</button>
+      <button type="button" id="viewer-close">Close</button>
+    </div>
+    <div class="viewer-stage" id="viewer-stage"><img id="viewer-img" alt=""></div>
+    <button type="button" class="viewer-step prev" id="viewer-prev" aria-label="Previous screenshot">&#8249;</button>
+    <button type="button" class="viewer-step next" id="viewer-next" aria-label="Next screenshot">&#8250;</button>
+  </dialog>
+
   <script>
     // Copy buttons. Inline, no network requests, nothing stored.
     document.querySelectorAll('button[data-copy]').forEach(function (button) {
@@ -192,6 +213,66 @@ docker compose -f docker-compose.example.yml logs app   # the admin password, sh
         })
       })
     })
+
+    // Screenshots open large over the page. A click on the large one zooms in
+    // where you clicked. Without this script each one is a link to its picture.
+    ;(function () {
+      var viewer = document.getElementById('viewer')
+      if (!viewer.showModal) return
+      var links = Array.prototype.slice.call(document.querySelectorAll('.zoom'))
+      var stage = document.getElementById('viewer-stage')
+      var img = document.getElementById('viewer-img')
+      var zoomButton = document.getElementById('viewer-zoom')
+      var current = 0
+
+      function setZoom(on, x, y) {
+        var box = img.getBoundingClientRect()
+        var fx = x === undefined ? .5 : (x - box.left) / box.width
+        var fy = y === undefined ? .5 : (y - box.top) / box.height
+        viewer.classList.toggle('zoomed', on)
+        img.style.width = on ? Math.max(box.width * 2, img.naturalWidth / 2) + 'px' : ''
+        zoomButton.textContent = on ? 'Zoom out' : 'Zoom in'
+        zoomButton.setAttribute('aria-pressed', String(on))
+        if (on) {
+          stage.scrollLeft = img.offsetWidth * fx - stage.clientWidth / 2
+          stage.scrollTop = img.offsetHeight * fy - stage.clientHeight / 2
+        }
+      }
+      function show(index) {
+        current = (index + links.length) % links.length
+        var small = links[current].querySelector('img')
+        var source = links[current].querySelector('source')
+        setZoom(false)
+        // The picture for the light or the dark page, whichever is on screen.
+        img.src = window.matchMedia(source.media).matches ? source.srcset : small.getAttribute('src')
+        img.alt = small.alt
+        document.getElementById('viewer-title').textContent =
+          links[current].closest('figure').querySelector('figcaption').textContent
+      }
+
+      links.forEach(function (link, index) {
+        link.addEventListener('click', function (event) {
+          if (event.ctrlKey || event.metaKey || event.shiftKey) return
+          event.preventDefault()
+          show(index)
+          viewer.showModal()
+        })
+      })
+      img.addEventListener('click', function (event) {
+        setZoom(!viewer.classList.contains('zoomed'), event.clientX, event.clientY)
+      })
+      zoomButton.addEventListener('click', function () { setZoom(!viewer.classList.contains('zoomed')) })
+      stage.addEventListener('click', function (event) { if (event.target === stage) viewer.close() })
+      document.getElementById('viewer-close').addEventListener('click', function () { viewer.close() })
+      document.getElementById('viewer-prev').addEventListener('click', function () { show(current - 1) })
+      document.getElementById('viewer-next').addEventListener('click', function () { show(current + 1) })
+      viewer.addEventListener('keydown', function (event) {
+        // Zoomed in, the arrow keys move the picture instead.
+        if (viewer.classList.contains('zoomed')) return
+        if (event.key === 'ArrowLeft') show(current - 1)
+        if (event.key === 'ArrowRight') show(current + 1)
+      })
+    })()
   </script>
 </body>
 </html>
