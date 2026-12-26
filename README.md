@@ -1,12 +1,20 @@
-# HoppyBrew's old website address
+# HoppyBrew has moved
 
-The website moved to <https://hoppybrew.eu/>; its files are in
-[hoppybrew/hoppybrew.eu](https://github.com/hoppybrew/hoppybrew.eu).
-`index.html` here only sends visitors there.
+HoppyBrew now lives at **<https://github.com/boroylab/hoppybrew>**, and its
+website at <https://hoppybrew.eu/>.
 
-Keep this repository, and do not set a custom domain on it: the
-[shared recipes](https://github.com/hoppybrew/recipes) are served at
-<https://hoppybrew.github.io/recipes/>, GitHub would redirect them too, and
-the app refuses redirects when it fetches them.
+This repository only keeps the old address working for installs from before the
+move, once a day:
 
-The pictures and the film stay so that old links to them keep working.
+- **Shared recipes:** a copy of <https://boroylab.github.io/recipes/> at
+  <https://hoppybrew.github.io/recipes/>.
+- **App image:** `ghcr.io/hoppybrew/hoppybrew` gets the same images as
+  `ghcr.io/boroylab/hoppybrew`.
+
+Please [change the image in your compose file](https://github.com/boroylab/hoppybrew/blob/main/documents/guides/UPGRADE_AND_ROLLBACK.md#the-image-has-moved)
+when you have a minute. These copies will stop one day.
+
+For whoever looks after this: never create a repository called `hoppybrew` or
+`recipes` in this organisation, because that ends GitHub's redirects to the new
+address. Do not set a custom domain here: installed versions refuse redirects
+when they fetch the recipes.

@@ -1,0 +1,78 @@
+# Keeps the old address working for installs from before the move: the shared
+# recipes on GitHub Pages, and the app image. See README.md.
+name: Old address
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: old-address
+  cancel-in-progress: false
+
+jobs:
+  recipes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Put the site together
+        run: |
+          mkdir _site
+          cp -r index.html assets images video _site/
+          python3 scripts/copy_recipes.py _site/recipes
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  pages:
+    needs: recipes
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  image:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      packages: write
+    env:
+      FROM: ghcr.io/boroylab/hoppybrew
+      TO: ghcr.io/hoppybrew/hoppybrew
+    steps:
+      - name: Sign in to the registry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      # Release tags and "latest" only; an image that is already there is skipped.
+      - name: Copy the images
+        run: |
+          token=$(curl -fsS "https://ghcr.io/token?scope=repository:boroylab/hoppybrew:pull" | jq -r .token)
+          url="https://ghcr.io/v2/boroylab/hoppybrew/tags/list?n=1000"
+          tags=$(curl -fsS -H "Authorization: Bearer $token" "$url" | jq -r '.tags[]' | grep -E '^([0-9]+(\.[0-9]+){0,2}|latest)$')
+          digest() { docker buildx imagetools inspect "$1" --format '{{.Manifest.Digest}}' 2>/dev/null || true; }
+          for tag in $tags; do
+            new=$(digest "$FROM:$tag")
+            [ -n "$new" ] || { echo "::error::$FROM:$tag cannot be read"; exit 1; }
+            if [ "$new" = "$(digest "$TO:$tag")" ]; then echo "$tag is up to date"; continue; fi
+            docker buildx imagetools create --tag "$TO:$tag" "$FROM:$tag"
+          done
